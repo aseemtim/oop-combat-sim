@@ -1,48 +1,49 @@
-class Bullet 
-{
-    dmgType = '';
-}
-
-class Magazine
-{
-    maxSize: number = 0;
-    //Bullet bullet;
-    curretNumOfBullets: number = 0;
-}
 class Gun
 {
-    damage:number = 1;
-    maxBulletCapacity: number = 5;
-    currentNumOfBullets: number = 1;
+    damage: number;
+    maxBulletCapacity: number;
+    currentNumOfBullets: number;
+
+    constructor(dmg: number, maxBulletCap: number)
+    {
+        this.damage = dmg;
+        this.maxBulletCapacity = maxBulletCap;
+        this.currentNumOfBullets = this.maxBulletCapacity
+    }
+
 
     shoot()
     {
         if (this.currentNumOfBullets == 0) 
         {
-            console.log("Empty magazine! Please reload!");
+            return 0;
         }
         else
         {
-            console.log(`You did ${this.damage} damage`);
             this.currentNumOfBullets -= 1;
+            return this.damage;
         }
     }
+
+
     reload()
     {
         this.currentNumOfBullets = this.maxBulletCapacity;
         console.log("Reload successful.\n");
-        this.checkMagazine();
     }
+
+
     checkMagazine()
     {
-        console.log(`You have ${this.currentNumOfBullets} bullets left`);
+        return this.currentNumOfBullets;
     }
 }
 
-const gun: Gun = new Gun();
-console.log(gun.shoot());
-console.log(gun.shoot());
-console.log(gun.checkMagazine());
-console.log(gun.reload());
-console.log(gun.shoot());
-console.log(gun.checkMagazine());
+const handGun: Gun = new Gun(1, 5);
+//const shotGun: Gun = new Gun(3, 2)
+handGun.shoot();
+handGun.shoot();
+console.log(`You have ${handGun.checkMagazine()} bullets left`);
+handGun.reload();
+handGun.shoot();
+console.log(`You have ${handGun.checkMagazine()} bullets left`);
